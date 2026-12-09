@@ -17,3 +17,5 @@
     <build_type>ament_python</build_type>
   </export>
 </package>
+
+<exec_depend>launch_ros</exec_depend>
