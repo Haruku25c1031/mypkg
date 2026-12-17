@@ -1,0 +1,20 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: ros:jazzy
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ros2_ws/src/mypkg
+
+      - name: Run test
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          bash -e $GITHUB_WORKSPACE/ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
