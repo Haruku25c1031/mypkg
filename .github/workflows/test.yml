@@ -15,6 +15,7 @@ jobs:
           path: ros2_ws/src/mypkg
 
       - name: Run test
+        shell: bash
         run: |
           source /opt/ros/jazzy/setup.bash
           bash -e $GITHUB_WORKSPACE/ros2_ws/src/mypkg/test/test.bash $GITHUB_WORKSPACE
